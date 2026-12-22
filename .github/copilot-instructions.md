@@ -1,0 +1,4 @@
+- Mantén la arquitectura hexagonal bajo `com.pe.parqueaya`: el dominio va en `domain/` y usa Java 17 puro; no importes `org.springframework` ni `jakarta` en ese paquete.
+- Los adaptadores de entrada REST y MCP deben invocar únicamente casos de uso de `domain.port.in`; nunca deben acceder directamente a repositorios.
+- Para añadir una tool MCP, crea una clase `@Component` en `com.pe.parqueaya.infrastructure.adapter.in.mcp.tools` que implemente `McpTool`; define su esquema con `McpJson` y no modifiques `McpController`.
+- Representa y calcula importes monetarios con `BigDecimal`, manteniendo una escala de 2 decimales; nunca uses `double` para dinero.
