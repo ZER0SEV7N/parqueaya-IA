@@ -10,11 +10,16 @@ public class CalculadoraTarifa {
     static final BigDecimal TOPE = new BigDecimal("30.00");
 
     public BigDecimal calcular(long minutos) {
-        // TODO RN-3: devuelve el monto a cobrar con 2 decimales
-        //  - hasta MINUTOS_CORTESIA minutos (inclusive): 0.00
-        //  - despues: TARIFA_HORA por cada hora o fraccion (16 min = 1 hora, 61 min = 2 horas)
-        //  - nunca mas que TOPE
-        //  - minutos negativos: IllegalArgumentException
-        throw new UnsupportedOperationException("RN-3 pendiente: CalculadoraTarifa.calcular");
+        if (minutos < 0) {
+            throw new IllegalArgumentException("Los minutos no pueden ser negativos");
+        }
+        if (minutos <= MINUTOS_CORTESIA) {
+            return BigDecimal.ZERO.setScale(2);
+        }
+
+        long horas = minutos / 60 + (minutos % 60 == 0 ? 0 : 1);
+        return TARIFA_HORA.multiply(BigDecimal.valueOf(horas))
+                .min(TOPE)
+                .setScale(2);
     }
 }
